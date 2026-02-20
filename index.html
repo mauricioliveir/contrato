@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contrato Pedagógico — Live Tech Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen">
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="max-w-6xl mx-auto px-5 pt-10">
+    <div class="glass rounded-3xl p-6 md:p-8 relative overflow-hidden header-card">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="scanline"></div>
+
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 relative z-10">
+        <div>
+          <div class="mono text-xs tracking-widest chip">◈ SISTEMA / EDUCAÇÃO v2.0</div>
+          <h1 class="syne text-4xl md:text-5xl font-bold mt-3 heading-glow">CONTRATO<br>PEDAGÓGICO</h1>
+          <p class="body-text mt-3">Painel interativo · Regras vivas · Métricas · Deploy de concordância</p>
+          <div class="neon-line mt-5"></div>
+          <div class="mono mt-3 text-xs muted-text">Técnico em Administração · Técnico em ADS</div>
+        </div>
+
+        <div class="flex gap-3">
+          <button id="btnStart" class="btn-stroke">▶ iniciar</button>
+          <button id="btnDemo" class="btn-stroke">⟳ demo</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-10 space-y-10">
+
+    <!-- ═══════════════ SYSTEM REQUIREMENTS ═══════════════ -->
+    <section id="req" class="glass rounded-3xl p-6 md:p-8 relative overflow-hidden">
+      <div class="section-blob"></div>
+      <div class="flex items-center justify-between flex-wrap gap-3 relative z-10">
+        <div>
+          <div class="mono text-xs chip">SYSTEM REQUIREMENTS</div>
+          <h2 class="syne text-2xl font-bold mt-2 mono">if (aluno == sucesso) {</h2>
+        </div>
+        <div class="mono text-xs muted-text">Clique nos cards para ativar</div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 relative z-10">
+        <button class="reqCard" data-key="respeito">
+          <div class="req-icon">🤝</div>
+          <div class="req-title">Respeito Mútuo</div>
+          <div class="req-desc">Ambiente seguro e produtivo</div>
+          <div class="statusDot"></div>
+        </button>
+
+        <button class="reqCard" data-key="commit">
+          <div class="req-icon">💾</div>
+          <div class="req-title">Commit de Qualidade</div>
+          <div class="req-desc">Entregas caprichadas e pontuais</div>
+          <div class="statusDot"></div>
+        </button>
+
+        <button class="reqCard" data-key="hardware">
+          <div class="req-icon">🎒</div>
+          <div class="req-title">Hardware Necessário</div>
+          <div class="req-desc">Material e organização</div>
+          <div class="statusDot"></div>
+        </button>
+
+        <button class="reqCard" data-key="manutencao">
+          <div class="req-icon">🧹</div>
+          <div class="req-title">Manutenção do Ambiente</div>
+          <div class="req-desc">Sala limpa e fluxo sem ruído</div>
+          <div class="statusDot"></div>
+        </button>
+
+        <button class="reqCard" data-key="arquitetura">
+          <div class="req-icon">🪑</div>
+          <div class="req-title">Arquitetura da Sala</div>
+          <div class="req-desc">Organização e atenção</div>
+          <div class="statusDot"></div>
+        </button>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between flex-wrap gap-3 relative z-10">
+        <div class="mono muted-text text-sm">}</div>
+        <div class="mono text-xs">Status: <span id="reqStatus" class="text-white font-semibold">0/5 ativos</span></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ APPLICATION ERRORS ═══════════════ -->
+    <section id="err" class="glass rounded-3xl p-6 md:p-8 relative overflow-hidden">
+      <div class="flex items-center justify-between flex-wrap gap-3 relative z-10">
+        <div>
+          <div class="mono text-xs chip chip-red">APPLICATION ERRORS</div>
+          <h2 class="syne text-2xl font-bold mt-2 mono">catch (Exception erro) {</h2>
+        </div>
+        <div class="mono text-xs muted-text">Passe o mouse · Clique para alertar</div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+        <button class="errCard" data-err="Acesso Negado" data-desc="Atrasos e saídas sem autorização">
+          <div class="err-glow"></div>
+          <div class="err-icon">🚫</div>
+          <div class="err-title">Acesso Negado</div>
+          <div class="err-desc">Atrasos e saídas sem autorização</div>
+          <div class="err-badge">ERR_403</div>
+        </button>
+
+        <button class="errCard" data-err="Modo Avião" data-desc="Celular fora do contexto da aula">
+          <div class="err-glow"></div>
+          <div class="err-icon">✈️</div>
+          <div class="err-title">Modo Avião</div>
+          <div class="err-desc">Celular fora do contexto da aula</div>
+          <div class="err-badge">ERR_CONN</div>
+        </button>
+
+        <button class="errCard" data-err="Mudo" data-desc="Conversas na explicação">
+          <div class="err-glow"></div>
+          <div class="err-icon">🔇</div>
+          <div class="err-title">Mudo</div>
+          <div class="err-desc">Conversas paralelas durante a aula</div>
+          <div class="err-badge">ERR_NOISE</div>
+        </button>
+
+        <button class="errCard" data-err="Sem Buffering" data-desc="Alimentação que atrapalha a aula">
+          <div class="err-glow"></div>
+          <div class="err-icon">🍔</div>
+          <div class="err-title">Sem Buffering</div>
+          <div class="err-desc">Alimentação que atrapalha a aula</div>
+          <div class="err-badge">ERR_BUFFER</div>
+        </button>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between flex-wrap gap-3 relative z-10">
+        <div class="mono muted-text text-sm">}</div>
+        <div class="mono text-xs">Último alerta: <span id="lastErr" class="text-white font-semibold">—</span></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ DASHBOARD ═══════════════ -->
+    <section id="dash" class="glass rounded-3xl p-6 md:p-8">
+      <div class="flex items-end justify-between flex-wrap gap-4">
+        <div>
+          <div class="mono text-xs chip">DASHBOARD · PERFORMANCE</div>
+          <h2 class="syne text-2xl font-bold mt-2">Métricas de Desempenho</h2>
+          <p class="body-text mt-1">Acompanhe as métricas em tempo real</p>
+        </div>
+        <button id="btnRandomize" class="btn-stroke">↻ atualizar métricas</button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="kpi-card metric" data-name="Frequência">
+          <div class="kpi-icon">📈</div>
+          <div class="kpi-label">Frequência</div>
+          <div class="kpi-sub">Presença e pontualidade</div>
+          <div class="kpi-ring-wrap">
+            <div class="kpi-ring" data-ring="freq" style="--p:40">
+              <span class="mono ringText">40%</span>
+            </div>
+          </div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="freq" style="width:40%"></div></div>
+        </div>
+
+        <div class="kpi-card metric" data-name="Participação">
+          <div class="kpi-icon">💬</div>
+          <div class="kpi-label">Participação</div>
+          <div class="kpi-sub">Interação e dúvidas</div>
+          <div class="kpi-ring-wrap">
+            <div class="kpi-ring" data-ring="part" style="--p:55">
+              <span class="mono ringText">55%</span>
+            </div>
+          </div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="part" style="width:55%"></div></div>
+        </div>
+
+        <div class="kpi-card metric" data-name="Caderno">
+          <div class="kpi-icon">📓</div>
+          <div class="kpi-label">Caderno</div>
+          <div class="kpi-sub">Registro e organização</div>
+          <div class="kpi-ring-wrap">
+            <div class="kpi-ring" data-ring="cad" style="--p:62">
+              <span class="mono ringText">62%</span>
+            </div>
+          </div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="cad" style="width:62%"></div></div>
+        </div>
+
+        <div class="kpi-card metric" data-name="Trabalhos">
+          <div class="kpi-icon">📁</div>
+          <div class="kpi-label">Trabalhos</div>
+          <div class="kpi-sub">Entregas e qualidade</div>
+          <div class="kpi-ring-wrap">
+            <div class="kpi-ring" data-ring="trab" style="--p:48">
+              <span class="mono ringText">48%</span>
+            </div>
+          </div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="trab" style="width:48%"></div></div>
+        </div>
+
+        <div class="kpi-card metric" data-name="Avaliações">
+          <div class="kpi-icon">📝</div>
+          <div class="kpi-label">Avaliações</div>
+          <div class="kpi-sub">Provas e atividades</div>
+          <div class="kpi-ring-wrap">
+            <div class="kpi-ring" data-ring="aval" style="--p:70">
+              <span class="mono ringText">70%</span>
+            </div>
+          </div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="aval" style="width:70%"></div></div>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="stat-box">
+          <div class="stat-value" id="statMedia">55%</div>
+          <div class="stat-label">Média Geral</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value text-green-400" id="statMelhor">Avaliações</div>
+          <div class="stat-label">Melhor Métrica</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value text-yellow-400" id="statPior">Frequência</div>
+          <div class="stat-label">Atenção Necessária</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value text-cyan-400" id="statTrend">↗ +3%</div>
+          <div class="stat-label">Tendência Semanal</div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="mt-4 card-inner rounded-2xl p-4 md:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+          <div class="mono text-xs chip">TELEMETRIA SEMANAL</div>
+          <div class="flex gap-2">
+            <button class="chart-tab active" data-chart="performance">Performance</button>
+            <button class="chart-tab" data-chart="participacao">Participação</button>
+            <button class="chart-tab" data-chart="entregas">Entregas</button>
+          </div>
+        </div>
+        <canvas id="perfChart" height="120"></canvas>
+      </div>
+
+      <!-- Radar Chart -->
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card-inner rounded-2xl p-4 md:p-6">
+          <div class="mono text-xs chip mb-4">RADAR DE COMPETÊNCIAS</div>
+          <canvas id="radarChart" height="200"></canvas>
+        </div>
+        <div class="card-inner rounded-2xl p-4 md:p-6">
+          <div class="mono text-xs chip mb-4">DISTRIBUIÇÃO SEMANAL</div>
+          <canvas id="barChart" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ DEPLOY ═══════════════ -->
+    <section id="deploy" class="glass rounded-3xl p-6 md:p-8">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <div class="mono text-xs chip chip-green">DEPLOY · CONFIRMAÇÃO</div>
+          <h2 class="syne text-2xl font-bold mt-2">Deploy Final</h2>
+          <p class="body-text mt-1">Confirme sua identidade e concorde com o contrato pedagógico.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+        <div class="card-inner rounded-2xl p-5 md:col-span-2">
+          <div class="mono text-xs chip mb-4">IDENTIFICAÇÃO DO ALUNO</div>
+
+          <div class="space-y-4">
+            <div class="input-group">
+              <label class="input-label" for="nomeAluno">Nome Completo *</label>
+              <input id="nomeAluno" type="text" placeholder="Digite seu nome completo..." class="input-field" autocomplete="off">
+              <div class="input-hint mono text-xs">Obrigatório para confirmar o deploy</div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="turmaAluno">Turma / Classe *</label>
+              <select id="turmaAluno" class="input-field">
+                <option value="">Selecione sua turma...</option>
+                <option value="Técnico em Administração - 1º Ano">Técnico em Administração - 1º Ano</option>
+                <option value="Técnico em Administração - 2º Ano">Técnico em Administração - 2º Ano</option>
+                <option value="Técnico em Administração - 3º Ano">Técnico em Administração - 3º Ano</option>
+                <option value="Técnico em ADS - 1º Ano">Técnico em ADS - 1º Ano</option>
+                <option value="Técnico em ADS - 2º Ano">Técnico em ADS - 2º Ano</option>
+                <option value="Técnico em ADS - 3º Ano">Técnico em ADS - 3º Ano</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-5 agree-box">
+            <input id="agree" type="checkbox" class="agree-check">
+            <label for="agree" class="agree-label">Concordo com todas as diretrizes do contrato pedagógico e comprometo-me a respeitá-las durante o ano letivo.</label>
+          </div>
+
+          <div class="mt-5 flex gap-3 flex-wrap">
+            <button id="btnDeploy" class="btn-deploy">⬆ confirmar deploy</button>
+            <button id="btnReset" class="btn-stroke">↩ reset</button>
+          </div>
+
+          <div class="mt-5 neon-line"></div>
+          <div class="mt-3 mono text-xs muted-text">
+            Pipeline: <span id="pipeStatus" class="text-white">idle</span>
+          </div>
+        </div>
+
+        <div class="card-inner rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="mono text-xs chip mb-3">SYSTEM STATUS</div>
+            <div class="flex items-center gap-3 mt-3">
+              <div id="statusLight" class="status-light"></div>
+              <div class="mono text-sm" id="statusText">aguardando deploy…</div>
+            </div>
+            <div class="mt-4 mono text-xs muted-text" id="deployInfo">—</div>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-center justify-between mb-2">
+              <div class="mono text-xs muted-text">Carregamento</div>
+              <div class="mono text-xs" id="barPct">0%</div>
+            </div>
+            <div class="bar-track">
+              <div id="bar" class="bar-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="success" class="hidden mt-6 success-banner">
+        <div class="success-icon">✓</div>
+        <div>
+          <div class="mono text-xs text-cyan-300/80">SYSTEM LOADED SUCCESSFULLY</div>
+          <div class="syne text-xl font-bold mt-1">Sistema carregado com sucesso!</div>
+          <p class="body-text mt-1">Contrato assinado. Agora podemos começar a ementa.</p>
+          <div class="mt-2 mono text-xs muted-text" id="successInfo"></div>
+        </div>
+      </div>
+
+      <!-- Email error notice -->
+      <div id="emailNotice" class="hidden mt-4 email-notice">
+        <div class="mono text-xs">📧 Abrindo cliente de e-mail com os dados do aluno... Se não abrir automaticamente, o registro já foi salvo.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-5 pb-10">
+    <div class="neon-line"></div>
+    <div class="mt-4 flex items-center justify-between flex-wrap gap-2">
+      <div class="mono text-xs muted-text">UI: Tech-Education Dashboard v2.0 · Interações locais</div>
+      <div class="mono text-xs muted-text" id="clockDisplay"></div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
