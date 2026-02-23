@@ -19,7 +19,16 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-/* ─── Intro Animations ─── */
+/* ─── Initialise rings + bars from data attributes ─── */
+document.querySelectorAll('.kpi-ring[data-p]').forEach(ring => {
+  const p = ring.dataset.p || '0';
+  ring.style.setProperty('--p', p);
+});
+document.querySelectorAll('.kpi-bar-fill[data-w]').forEach(bar => {
+  bar.style.width = `${bar.dataset.w || 0}%`;
+});
+
+
 const tl = gsap.timeline({ defaults: { duration: 0.65, ease: 'power2.out' } });
 tl.from('header .glass', { y: 20, opacity: 0 })
   .from('#req',    { y: 20, opacity: 0 }, '-=0.4')

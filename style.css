@@ -55,6 +55,7 @@ body {
     0 0 0 1px var(--stroke2),
     0 20px 60px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255,255,255,0.04);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 
@@ -352,8 +353,8 @@ body {
   font-size: 14px;
   outline: none;
   transition: all 0.2s ease;
-  appearance: none;
   -webkit-appearance: none;
+  appearance: none;
 }
 .input-field::placeholder { color: var(--muted); }
 .input-field:focus {
@@ -541,4 +542,129 @@ body {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE — MOBILE FIRST
+   Breakpoints: 480px · 640px · 768px · 1024px
+════════════════════════════════════════════ */
+
+/* ── chip & button fixes for all sizes ── */
+.chip {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btn-stroke   { white-space: nowrap; }
+.btn-deploy   { white-space: nowrap; }
+.chart-tab    { white-space: nowrap; }
+.reqCard      { -webkit-tap-highlight-color: transparent; }
+.errCard      { -webkit-tap-highlight-color: transparent; }
+
+/* ── input font-size 16px prevents iOS auto-zoom ── */
+.input-field  { font-size: 16px; }
+
+/* ── zero-width bar (replaces inline style) ── */
+.bar-fill--zero { width: 0%; }
+
+/* ── Shared mobile/tablet fixes (< 768px) ── */
+@media (max-width: 767px) {
+  .px-5  { padding-left: 12px; padding-right: 12px; }
+  .pt-10 { padding-top: 24px; }
+  .pb-10 { padding-bottom: 24px; }
+  .space-y-10 > * + * { margin-top: 20px; }
+
+  /* Sections */
+  section.glass { padding: 16px; border-radius: 16px; }
+
+  /* Headings */
+  h2.syne { font-size: 1.25rem; }
+
+  /* Chips smaller */
+  .chip { font-size: 10px; padding: 3px 8px; }
+
+  /* Disable hover transforms on touch */
+  .reqCard:hover,
+  .errCard:hover,
+  .kpi-card:hover,
+  .btn-deploy:hover { transform: none; }
+
+  /* Active press feedback instead */
+  .reqCard:active,
+  .errCard:active { transform: scale(0.97); }
+
+  /* Requirements → 2 cols */
+  #req .grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Errors → 2 cols */
+  #err .grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* KPI cards → 2 cols */
+  #dash .mt-6.grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Stats row → 2×2 */
+  #dash .mt-4.grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Chart tabs — horizontal scroll, hide scrollbar cross-browser */
+  #dash .flex.gap-2 {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -ms-overflow-style: none;     /* IE/Edge */
+    /* stylelint-disable-next-line property-no-unknown */
+    scrollbar-width: none;        /* Firefox 64+ */
+  }
+  #dash .flex.gap-2::-webkit-scrollbar { display: none; } /* Chrome/Safari/Edge */
+
+  /* Radar + Bar charts → stack */
+  #dash .mt-4.grid.md\:grid-cols-2 { grid-template-columns: 1fr; }
+
+  /* Deploy form → 1 col */
+  #deploy .mt-6.grid       { grid-template-columns: 1fr; }
+  #deploy .md\:col-span-2  { grid-column: auto; }
+
+  /* Deploy buttons → full width stack */
+  #deploy .mt-5.flex.gap-3 { flex-direction: column; }
+  #deploy .btn-deploy,
+  #deploy .btn-stroke {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Success banner → stack */
+  .success-banner { flex-direction: column; padding: 16px 18px; }
+
+  /* Footer → center */
+  footer .flex { flex-direction: column; gap: 6px; }
+  footer .muted-text { text-align: center; font-size: 10px; }
+
+  /* Stat values slightly smaller */
+  .stat-value { font-size: 17px; }
+
+  /* Reduce blob sizes for performance */
+  .blob-1    { width: 180px; height: 180px; }
+  .blob-2    { width: 150px; height: 150px; }
+  .section-blob { width: 200px; height: 100px; }
+}
+
+/* ── Very small phones (< 480px) ── */
+@media (max-width: 479px) {
+  header .glass       { border-radius: 16px; padding: 20px 16px; }
+  h1.heading-glow     { font-size: 2rem; letter-spacing: -0.5px; }
+
+  /* Header buttons fill row */
+  header .flex.gap-3  { width: 100%; }
+  header .btn-stroke  { flex: 1; text-align: center; padding: 10px 8px; font-size: 12px; }
+}
+
+/* ── Touch targets (finger-friendly) ── */
+@media (pointer: coarse) {
+  .reqCard   { min-height: 90px; }
+  .errCard   { min-height: 90px; }
+  .btn-stroke  { padding: 10px 18px; }
+  .btn-deploy  { padding: 12px 24px; }
+  .chart-tab   { padding: 7px 14px; }
+  .agree-check { width: 22px; height: 22px; }
 }

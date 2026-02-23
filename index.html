@@ -21,7 +21,7 @@
       <div class="blob blob-2"></div>
       <div class="scanline"></div>
 
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 relative z-10">
         <div>
           <div class="mono text-xs tracking-widest chip">◈ SISTEMA / EDUCAÇÃO v2.0</div>
           <h1 class="syne text-4xl md:text-5xl font-bold mt-3 heading-glow">CONTRATO<br>PEDAGÓGICO</h1>
@@ -30,7 +30,7 @@
           <div class="mono mt-3 text-xs muted-text">Técnico em Administração · Técnico em ADS</div>
         </div>
 
-        <div class="flex gap-3">
+        <div class="flex gap-3 flex-wrap">
           <button id="btnStart" class="btn-stroke">▶ iniciar</button>
           <button id="btnDemo" class="btn-stroke">⟳ demo</button>
         </div>
@@ -101,7 +101,7 @@
           <div class="mono text-xs chip chip-red">APPLICATION ERRORS</div>
           <h2 class="syne text-2xl font-bold mt-2 mono">catch (Exception erro) {</h2>
         </div>
-        <div class="mono text-xs muted-text">Passe o mouse · Clique para alertar</div>
+        <div class="mono text-xs muted-text">Toque para alertar</div>
       </div>
 
       <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
@@ -162,11 +162,11 @@
           <div class="kpi-label">Frequência</div>
           <div class="kpi-sub">Presença e pontualidade</div>
           <div class="kpi-ring-wrap">
-            <div class="kpi-ring" data-ring="freq" style="--p:40">
+            <div class="kpi-ring" data-ring="freq" data-p="40">
               <span class="mono ringText">40%</span>
             </div>
           </div>
-          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="freq" style="width:40%"></div></div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="freq" data-w="40"></div></div>
         </div>
 
         <div class="kpi-card metric" data-name="Participação">
@@ -174,23 +174,23 @@
           <div class="kpi-label">Participação</div>
           <div class="kpi-sub">Interação e dúvidas</div>
           <div class="kpi-ring-wrap">
-            <div class="kpi-ring" data-ring="part" style="--p:55">
+            <div class="kpi-ring" data-ring="part" data-p="55">
               <span class="mono ringText">55%</span>
             </div>
           </div>
-          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="part" style="width:55%"></div></div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="part" data-w="55"></div></div>
         </div>
 
         <div class="kpi-card metric" data-name="Caderno">
           <div class="kpi-icon">📓</div>
           <div class="kpi-label">Caderno</div>
-          <div class="kpi-sub">Registro e organização</div>
+          <div class="kpi-sub">Organização e notas</div>
           <div class="kpi-ring-wrap">
-            <div class="kpi-ring" data-ring="cad" style="--p:62">
+            <div class="kpi-ring" data-ring="cad" data-p="62">
               <span class="mono ringText">62%</span>
             </div>
           </div>
-          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="cad" style="width:62%"></div></div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="cad" data-w="62"></div></div>
         </div>
 
         <div class="kpi-card metric" data-name="Trabalhos">
@@ -198,11 +198,11 @@
           <div class="kpi-label">Trabalhos</div>
           <div class="kpi-sub">Entregas e qualidade</div>
           <div class="kpi-ring-wrap">
-            <div class="kpi-ring" data-ring="trab" style="--p:48">
+            <div class="kpi-ring" data-ring="trab" data-p="48">
               <span class="mono ringText">48%</span>
             </div>
           </div>
-          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="trab" style="width:48%"></div></div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="trab" data-w="48"></div></div>
         </div>
 
         <div class="kpi-card metric" data-name="Avaliações">
@@ -210,11 +210,11 @@
           <div class="kpi-label">Avaliações</div>
           <div class="kpi-sub">Provas e atividades</div>
           <div class="kpi-ring-wrap">
-            <div class="kpi-ring" data-ring="aval" style="--p:70">
+            <div class="kpi-ring" data-ring="aval" data-p="70">
               <span class="mono ringText">70%</span>
             </div>
           </div>
-          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="aval" style="width:70%"></div></div>
+          <div class="kpi-bar-track"><div class="kpi-bar-fill" data-bar="aval" data-w="70"></div></div>
         </div>
       </div>
 
@@ -331,7 +331,7 @@
               <div class="mono text-xs" id="barPct">0%</div>
             </div>
             <div class="bar-track">
-              <div id="bar" class="bar-fill" style="width:0%"></div>
+              <div id="bar" class="bar-fill bar-fill--zero"></div>
             </div>
           </div>
         </div>
